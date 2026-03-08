@@ -1,0 +1,124 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.datadiri;
+import java.io.*;
+import java.util.*;
+import java.time.*;
+import com.mycompany.pembelajaran.*;
+/**
+ *
+ * @author hp
+ */
+public class UserTutor extends Datadiri
+{
+    private String tempatBekerja;
+    private String pengalaman;
+    private String kemampuan;
+    private List<String> schedule;
+
+    public UserTutor(String nama, String dataLahir, int alamat, char golonganDarah, String jenisKelamin, String umur, String tempatBekerja, String pengalaman, String kemampuan) {
+        super(nama, dataLahir, alamat, golonganDarah, jenisKelamin, umur);
+        this.tempatBekerja = tempatBekerja;
+        this.pengalaman = pengalaman;
+        this.kemampuan = kemampuan;
+        this.schedule = new ArrayList<>();
+    }
+    
+    
+    public void menerimaPesanan(String pesan) 
+    { 
+        // Logic to receive order 
+        System.out.println("Order received: " + pesan); 
+    } 
+    
+    public void menolakPesanan(String pesan) 
+    { 
+        // Logic to reject order 
+        System.out.println("Order rejected: " + pesan); 
+    }
+    
+    public void melakukanPenjadwalan() 
+    { 
+        // Logic to schedule 
+        System.out.println("Scheduling..."); 
+        if (schedule.isEmpty()) 
+        { 
+            try 
+            { 
+                BufferedReader reader = new BufferedReader(new InputStreamReader(System.in)); 
+                System.out.print("Enter subject for the appointment: "); 
+                String subject = reader.readLine(); 
+                schedule.add(subject); 
+                System.out.println("Appointment scheduled with subject: " + subject); 
+            } 
+            catch (IOException e) 
+            { 
+                System.err.println("An error occurred while reading input: " + e.getMessage()); 
+            } 
+        } 
+        else 
+        { 
+            System.out.println("Schedule is not empty. Cannot make an appointment."); 
+        }
+    } 
+    public void menjalankanTutoring() 
+    { 
+        // Logic to start tutoring 
+        System.out.println("Tutoring started...");
+        try 
+        { 
+            BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+            System.out.print("Enter duration of the tutoring session in minutes: "); 
+            int durationMinutes = Integer.parseInt(reader.readLine()); 
+            LocalTime startTime = LocalTime.now(); 
+            LocalTime endTime = startTime.plus(Duration.ofMinutes(durationMinutes)); 
+            System.out.println("Tutoring session started at " + startTime + " and will end at " + endTime); 
+            while(LocalTime.now().isBefore(endTime)) 
+            { 
+                // Simulate tutoring session 
+                Thread.sleep(1000); 
+                // Sleep for 1 second to simulate time passing 
+                System.out.println("Tutoring session ended at " + LocalTime.now()); 
+            }
+        }
+        catch (IOException | InterruptedException e) 
+        { 
+            System.out.println("An error occurred: " + e.getMessage()); 
+        }
+    } 
+    public void membuatLatihanSoal() 
+    {   
+        // Logic to create exercises 
+        System.out.println("Creating exercises...");
+        LatihanSoal ls = null;
+        ls.setBobot(70);
+        ls.setKodeSoal("CCK131");
+        ls.setKunciJawaban("Awam");
+        ls.setDeadline(20);
+        System.out.println("Latihan soal sudah dibuat!");
+    }
+
+    public void menilaiLatihanSoal() 
+    {   
+        // Logic to evaluate exercises 
+        System.out.println("Evaluating exercises...");
+        LatihanSoal ls = null;
+        System.out.printf("%s, %s, %s, %s, %d, %d, %d\n", ls.getKodeSoal(), ls.getPertanyaan(), ls.getPilihanJawaban(), ls.getKunciJawaban(), ls.getWaktuPengerjaan(), ls.getBobot(), ls.getDeadline());
+        ls.periksaJawaban("Abah");
+        System.out.println("Jawaban sudah diperiksa!");
+        
+    } 
+    public void menguploadMateri() 
+    { 
+        // Logic to upload material
+        System.out.println("Uploading material...");
+        Materi m = null;
+        m.setJudulMateri("Elektromagnetik");
+        m.setIsiMateri("Apa itu elektromagnetik? Elektromagnetik adalah....");
+        m.setSumberReferensi("Https://www.listrik.co.id");
+        System.out.println("Material uploaded!");
+    }
+}
+
